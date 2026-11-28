@@ -2,7 +2,6 @@ import { customAlphabet } from "nanoid";
 import { pool } from "../db.js";
 import Sqids from "sqids";
 import { getLongUrl } from "./redirectCache.js";
-import { json } from "express";
 
 const nano = customAlphabet(
   process.env.ALPHABET_STRING,

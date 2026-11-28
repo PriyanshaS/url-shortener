@@ -7,12 +7,16 @@ import { pool } from "./db.js";
 //     long_url    TEXT NOT NULL,
 //     created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
 //     expires_at  TIMESTAMPTZ,
-//     click_count BIGINT NOT NULL DEFAULT 0,
+//     click_count BIGINT NOT NULL DEFAULT 0
 //   )
 // `);
-// await pool.query(`select * from urls`).then((e) => console.log(e));
-// await pool.query(`CREATE INDEX CONCURRENTLY IF NOT EXISTS urls_expires_at_idx
-//   ON urls (expires_at) WHERE expires_at IS NOT NULL`);
+
+//await pool.query(`SHOW shared_preload_libraries`);
+
+//await pool.query(`select * from urls`).then((e) => console.log(e));
+// await pool.query(
+//   `CREATE INDEX CONCURRENTLY IF NOT EXISTS urls_expires_at_idx ON urls (expires_at) WHERE expires_at IS NOT NULL`,
+// );
 
 // await pool
 //   .query(`SELECT indexname FROM pg_indexes WHERE tablename = 'urls'`)
@@ -39,4 +43,3 @@ import { pool } from "./db.js";
 //   .query(`SELECT jobid, schedule, command, active FROM cron.job;`)
 //   .then((e) => console.log(e));
 console.log("Table ready");
-await pool.end();
