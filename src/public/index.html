@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn long URLs into short, shareable links."
+    />
+    <title>Link Shortener</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="shortener-card" aria-labelledby="page-title">
+        <div class="brand-mark" aria-hidden="true">↗</div>
+        <p class="eyebrow">LINK SHORTENER</p>
+        <h1 id="page-title">Make your links <span>shorter.</span></h1>
+        <p class="intro">
+          Paste a long URL below and get a compact link that’s ready to share.
+        </p>
+
+        <form id="shorten-form">
+          <label for="long-url">Your destination URL</label>
+          <div class="input-row">
+            <input
+              id="long-url"
+              name="url"
+              type="url"
+              placeholder="https://example.com/your/long/link"
+              autocomplete="url"
+              maxlength="2048"
+              required
+            />
+            <button id="submit-button" type="submit">
+              <span id="button-label">Shorten link</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="expiry-field">
+            <label for="expiry-days">
+              Expires after (days) <span class="optional-label">Optional</span>
+            </label>
+            <input
+              id="expiry-days"
+              name="expires_at"
+              type="number"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              placeholder="Use the configured default"
+              aria-describedby="expiry-help"
+            />
+            <p id="expiry-help" class="field-help">
+              Leave blank to use the default expiration period.
+            </p>
+          </div>
+        </form>
+
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+        <section id="result" class="result" aria-labelledby="result-title" hidden>
+          <h2 id="result-title">Your short link</h2>
+          <div class="result-row">
+            <a id="short-url" href=""></a>
+            <button id="copy-button" class="copy-button" type="button">
+              Copy
+            </button>
+          </div>
+          <p id="expiry-summary" class="expiry-summary" hidden></p>
+        </section>
+
+        <p class="privacy-note">Your link is ready to share in seconds.</p>
+      </section>
+    </main>
+  </body>
+</html>
