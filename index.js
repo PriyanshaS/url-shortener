@@ -4,6 +4,8 @@ import path from "path";
 import { createLimiter } from "./src/middleware/rateLimiter.js";
 import logger from "./src/middleware/logger.js";
 import { fileURLToPath } from "url";
+import cors from "cors";
+
 const app = express();
 const port = Number(process.env.PORT) || 8000;
 var __filename = fileURLToPath(import.meta.url);
